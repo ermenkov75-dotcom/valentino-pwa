@@ -195,3 +195,351 @@
     .muted { color: var(--muted); font-size: 0.86rem; }
   </style>
 </head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div class="oval-logo" aria-label="VALENTINO">
+        <strong>VALENTINO</strong>
+        <div class="tricolor"><span></span><span></span><span></span></div>
+      </div>
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn active" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="bg">BG</button>
+      </div>
+    </div>
+    <p class="subtitle" id="subtitleText">VALENTINO ti aiuterà a trovare le soluzioni.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="secPhotos">1. Identificazione senza targhetta (3 foto guida)</h2>
+      <div class="grid-3">
+        <div class="photo-slot">
+          <strong id="slot1Title">Vista generale</strong>
+          <img id="img1" alt="Vista generale" />
+          <input type="file" accept="image/*" capture="environment" onchange="loadPhoto(1, this)" />
+        </div>
+        <div class="photo-slot">
+          <strong id="slot2Title">Profilo / Attacchi</strong>
+          <img id="img2" alt="Profilo / Attacchi" />
+          <input type="file" accept="image/*" capture="environment" onchange="loadPhoto(2, this)" />
+        </div>
+        <div class="photo-slot">
+          <strong id="slot3Title">Macro residui / fusione</strong>
+          <img id="img3" alt="Macro residui" />
+          <input type="file" accept="image/*" capture="environment" onchange="loadPhoto(3, this)" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="secFeatures">2. Caratteristiche tecniche &amp; Voce</h2>
+      <div class="grid-3">
+        <div>
+          <label id="lblSector" for="sectorSelect">Settore industriale</label>
+          <select id="sectorSelect">
+            <option value="Pneumatica">Pneumatica</option>
+            <option value="Idraulica">Idraulica</option>
+            <option value="Processo / Vapore">Processo / Vapore</option>
+            <option value="HVAC / Acqua">HVAC / Acqua</option>
+          </select>
+        </div>
+        <div>
+          <label id="lblValveType" for="valveTypeInput">Tipo valvola / funzione</label>
+          <input id="valveTypeInput" value="Elettrovalvola 2/2 NC" />
+        </div>
+        <div>
+          <label id="lblClues" for="cluesInput">Indizi (DN, filetto, DIN, colore)</label>
+          <input id="cluesInput" value="DN25, DIN 43650, 24V DC" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="primary" id="btnAnalyze" onclick="analyzeComponent()">Analizza caratteristiche</button>
+        <button id="btnVoice" onclick="startVoice()">Mic</button>
+        <button id="btnSpeak" onclick="speakSummary()">TTS</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="secTop3">3. Top 3 produttori probabili</h2>
+      <div class="top3-list" id="top3List"></div>
+      <div class="btn-row">
+        <button onclick="smartSearch('pdf')">PDF Manuali</button>
+        <button onclick="smartSearch('images')">Foto confronto</button>
+        <button onclick="smartSearch('iso')">Schema ISO 1219</button>
+        <button onclick="smartSearch('equiv')">Equivalente</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="secIso">4. Schema interattivo ISO 1219 (SVG)</h2>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button onclick="zoomSvg(-0.2)">-</button>
+        <button onclick="zoomSvg(0.2)">+</button>
+        <button onclick="resetSvg()">100%</button>
+      </div>
+      <div class="svg-box">
+        <div class="svg-wrap" id="svgWrap">
+          <svg viewBox="0 0 420 150" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
+            <rect x="160" y="36" width="100" height="78" rx="8" fill="#12233b" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="160" y1="114" x2="260" y2="36" stroke="#93c5fd" stroke-width="2"/>
+            <polygon points="204,50 216,50 210,38" fill="#22c55e"/>
+            <line x1="210" y1="114" x2="210" y2="142" stroke="#e2e8f0" stroke-width="3"/>
+            <line x1="210" y1="8" x2="210" y2="36" stroke="#e2e8f0" stroke-width="3"/>
+            <rect x="285" y="48" width="44" height="54" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+            <line x1="260" y1="75" x2="285" y2="75" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="18" y="80" fill="#cbd5e1" font-size="13">IN (P)</text>
+            <text x="342" y="80" fill="#cbd5e1" font-size="13">OUT (A)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="secKb">5. Base di conoscenza (auto-apprendimento)</h2>
+      <div class="grid-3">
+        <div>
+          <label for="kbModel">Modello confermato</label>
+          <input id="kbModel" placeholder="Es. Bürkert Type 5282" />
+        </div>
+        <div>
+          <label for="kbVoltage">Tensione / Guarnizione</label>
+          <input id="kbVoltage" placeholder="24V DC / FKM" />
+        </div>
+        <div>
+          <label for="kbManual">Link / Nota manuale</label>
+          <input id="kbManual" placeholder="Datasheet PDF / Reparto" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="ok" id="btnSaveKb" onclick="saveToKb()">Conferma e salva</button>
+        <button onclick="exportKb()">Export JSON</button>
+        <button onclick="document.getElementById('kbImportFile').click()">Import JSON</button>
+        <input id="kbImportFile" type="file" accept="application/json" style="display:none" onchange="importKb(this)" />
+      </div>
+      <div id="kbList" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const I18N = {
+      it: {
+        sub: "VALENTINO ti aiuterà a trovare le soluzioni.",
+        locales: "it-IT",
+        secPhotos: "1. Identificazione senza targhetta (3 foto guida)",
+        s1: "Vista generale", s2: "Profilo / Attacchi", s3: "Macro residui / fusione",
+        secFeatures: "2. Caratteristiche tecniche & Voce",
+        lblSector: "Settore industriale", lblValveType: "Tipo valvola / funzione", lblClues: "Indizi (DN, filetto, DIN, colore)",
+        btnAnalyze: "Analizza caratteristiche", secTop3: "3. Top 3 produttori probabili",
+        secIso: "4. Schema interattivo ISO 1219 (SVG)", secKb: "5. Base di conoscenza (auto-apprendimento)",
+        btnSaveKb: "Conferma e salva"
+      },
+      de: {
+        sub: "VALENTINO hilft dir, Lösungen zu finden.",
+        locales: "de-DE",
+        secPhotos: "1. Identifikation ohne Typenschild (3 Fotos)",
+        s1: "Gesamtansicht", s2: "Profil / Anschlüsse", s3: "Makro Reste / Guss",
+        secFeatures: "2. Technische Merkmale & Sprache",
+        lblSector: "Industriesektor", lblValveType: "Ventiltyp / Funktion", lblClues: "Hinweise (DN, Gewinde, DIN, Farbe)",
+        btnAnalyze: "Merkmale analysieren", secTop3: "3. Top 3 wahrscheinliche Hersteller",
+        secIso: "4. Interaktives ISO-1219-Schema (SVG)", secKb: "5. Wissensdatenbank (Selbstlernend)",
+        btnSaveKb: "Bestätigen und speichern"
+      },
+      en: {
+        sub: "VALENTINO will help you find the solutions.",
+        locales: "en-US",
+        secPhotos: "1. Identification without nameplate (3 guide photos)",
+        s1: "Overview", s2: "Profile / Ports", s3: "Macro residue / casting",
+        secFeatures: "2. Technical features & Voice",
+        lblSector: "Industrial sector", lblValveType: "Valve type / function", lblClues: "Clues (DN, thread, DIN, color)",
+        btnAnalyze: "Analyze features", secTop3: "3. Top 3 likely manufacturers",
+        secIso: "4. Interactive ISO 1219 schematic (SVG)", secKb: "5. Knowledge base (self-learning)",
+        btnSaveKb: "Confirm and save"
+      },
+      es: {
+        sub: "VALENTINO te ayudará a encontrar las soluciones.",
+        locales: "es-ES",
+        secPhotos: "1. Identificación sin placa (3 fotos guía)",
+        s1: "Vista general", s2: "Perfil / Conexiones", s3: "Macro restos / fundición",
+        secFeatures: "2. Características técnicas y Voz",
+        lblSector: "Sector industrial", lblValveType: "Tipo de válvula / función", lblClues: "Pistas (DN, rosca, DIN, color)",
+        btnAnalyze: "Analizar características", secTop3: "3. Top 3 fabricantes probables",
+        secIso: "4. Esquema interactivo ISO 1219 (SVG)", secKb: "5. Base de conocimiento (autoaprendizaje)",
+        btnSaveKb: "Confirmar y guardar"
+      },
+      bg: {
+        sub: "VALENTINO ще ти помогне да намериш решенията.",
+        locales: "bg-BG",
+        secPhotos: "1. Идентификация без табелка (3 насочващи снимки)",
+        s1: "Общ изглед", s2: "Профил / Присъединяване", s3: "Макро остатъци / отливка",
+        secFeatures: "2. Технически признаци и Глас",
+        lblSector: "Индустриален сектор", lblValveType: "Тип вентил / функция", lblClues: "Признаци (DN, резба, DIN, цвят)",
+        btnAnalyze: "Анализирай признаците", secTop3: "3. Топ 3 вероятни производители",
+        secIso: "4. Интерактивна схема ISO 1219 (SVG)", secKb: "5. База знания (самообучение)",
+        btnSaveKb: "Потвърди и запази"
+      }
+    };
+
+    let currentLang = "it";
+    let svgScale = 1;
+    const KB_KEY = "valentino_kb_v1";
+
+    function setLang(lang) {
+      currentLang = I18N[lang] ? lang : "it";
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
+      const t = I18N[currentLang];
+      document.getElementById("subtitleText").textContent = t.sub;
+      document.getElementById("secPhotos").textContent = t.secPhotos;
+      document.getElementById("slot1Title").textContent = t.s1;
+      document.getElementById("slot2Title").textContent = t.s2;
+      document.getElementById("slot3Title").textContent = t.s3;
+      document.getElementById("secFeatures").textContent = t.secFeatures;
+      document.getElementById("lblSector").textContent = t.lblSector;
+      document.getElementById("lblValveType").textContent = t.lblValveType;
+      document.getElementById("lblClues").textContent = t.lblClues;
+      document.getElementById("btnAnalyze").textContent = t.btnAnalyze;
+      document.getElementById("secTop3").textContent = t.secTop3;
+      document.getElementById("secIso").textContent = t.secIso;
+      document.getElementById("secKb").textContent = t.secKb;
+      document.getElementById("btnSaveKb").textContent = t.btnSaveKb;
+    }
+
+    document.getElementById("langBar").addEventListener("click", e => {
+      const btn = e.target.closest(".lang-btn");
+      if (btn) setLang(btn.dataset.lang);
+    });
+
+    function loadPhoto(idx, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById("img" + idx).src = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function analyzeComponent() {
+      const sector = document.getElementById("sectorSelect").value;
+      const vType = document.getElementById("valveTypeInput").value.trim();
+      const clues = document.getElementById("cluesInput").value.trim();
+      const candidates = sector === "Pneumatica"
+        ? [
+            ["Festo", "86%", "Profilo corpo e bobina compatibili con serie VUVG/MFH."],
+            ["SMC", "79%", "Attacchi e configurazione valvola tipici del settore."],
+            ["Parker", "71%", "Alternativa industriale con connettore DIN."]
+          ]
+        : [
+            ["Bürkert", "85%", "Architettura bobina/corpo coerente con processo e fluidi."],
+            ["ASCO / Emerson", "78%", "Diffusa su linee 2/2 NC con DIN 43650."],
+            ["Danfoss", "72%", "Compatibile per pressione/temperatura di linea."]
+          ];
+      document.getElementById("top3List").innerHTML = candidates.map(([name, pct, why]) =>
+        `<div class="top3-item"><strong>${name} — ${pct}</strong><div class="muted">${why} (${vType} · ${clues})</div></div>`
+      ).join("");
+    }
+
+    function smartSearch(mode) {
+      const q = encodeURIComponent(
+        `${document.getElementById("valveTypeInput").value} ${document.getElementById("cluesInput").value} ` +
+        (mode === "pdf" ? "filetype:pdf datasheet manual" :
+         mode === "images" ? "photos comparison" :
+         mode === "iso" ? "ISO 1219 schematic" : "equivalent replacement")
+      );
+      const url = mode === "images"
+        ? `https://www.google.com/search?tbm=isch&q=${q}`
+        : `https://www.google.com/search?q=${q}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function zoomSvg(d) {
+      svgScale = Math.min(2.5, Math.max(0.7, +(svgScale + d).toFixed(2)));
+      document.getElementById("svgWrap").style.transform = `scale(${svgScale})`;
+    }
+    function resetSvg() { svgScale = 1; document.getElementById("svgWrap").style.transform = "scale(1)"; }
+
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const rec = new SR();
+      rec.lang = I18N[currentLang].locales;
+      rec.onresult = e => {
+        document.getElementById("cluesInput").value = e.results[0][0].transcript;
+        analyzeComponent();
+      };
+      rec.start();
+    }
+
+    function speakSummary() {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(`${document.getElementById("valveTypeInput").value}. ${document.getElementById("cluesInput").value}`);
+      u.lang = I18N[currentLang].locales;
+      speechSynthesis.speak(u);
+    }
+
+    function getKb() {
+      try {
+        const raw = localStorage.getItem(KB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [
+        { model: "Bürkert Type 5282", voltage: "24V DC / FKM", manual: "Processo / Acqua" },
+        { model: "Festo VUVG-L10-M52", voltage: "24V DC / NBR", manual: "Pneumatica 5/2" }
+      ];
+    }
+
+    function renderKb() {
+      const items = getKb();
+      document.getElementById("kbList").innerHTML = items.map(it =>
+        `<div class="kb-item"><strong>${it.model}</strong> <span class="muted">(${it.voltage})</span><div class="muted">${it.manual || ""}</div></div>`
+      ).join("");
+    }
+
+    function saveToKb() {
+      const model = document.getElementById("kbModel").value.trim();
+      if (!model) return;
+      const items = getKb();
+      items.unshift({
+        model,
+        voltage: document.getElementById("kbVoltage").value.trim() || "N/D",
+        manual: document.getElementById("kbManual").value.trim() || ""
+      });
+      localStorage.setItem(KB_KEY, JSON.stringify(items));
+      document.getElementById("kbModel").value = "";
+      document.getElementById("kbVoltage").value = "";
+      document.getElementById("kbManual").value = "";
+      renderKb();
+    }
+
+    function exportKb() {
+      const blob = new Blob([JSON.stringify(getKb(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "valentino-knowledge-base.json";
+      a.click();
+    }
+
+    function importKb(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (Array.isArray(data)) {
+            localStorage.setItem(KB_KEY, JSON.stringify(data));
+            renderKb();
+          }
+        } catch (_) {}
+      };
+      r.readAsText(f);
+    }
+
+    setLang("it");
+    analyzeComponent();
+    renderKb();
+  </script>
+</body>
+</html>
