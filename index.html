@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f294a" />
+  <title>VALENTINO — Diagnostica Industriale PWA</title>
+  <style>
+    :root {
+      --bg: #0b1626;
+      --card: #12233b;
+      --card-2: #182d4b;
+      --text: #eef4fb;
+      --muted: #a6bbd4;
+      --accent: #2563eb;
+      --accent-2: #38bdf8;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: rgba(255,255,255,0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 22, 38, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .oval-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #1d4ed8, #0f294a);
+      border: 2px solid #93c5fd;
+      border-radius: 999px;
+      padding: 6px 22px;
+      min-width: 155px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
+    .oval-logo strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+    }
+    .tricolor {
+      display: flex;
+      width: 72px;
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .tricolor span:nth-child(1) { flex: 1; background: #009246; }
+    .tricolor span:nth-child(2) { flex: 1; background: #ffffff; }
+    .tricolor span:nth-child(3) { flex: 1; background: #ce2b37; }
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: #93c5fd;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    main {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #dbeafe;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .photo-slot {
+      background: var(--card-2);
+      border: 1px dashed rgba(147,197,253,0.45);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #091321;
+    }
+    label, select, input, textarea {
+      width: 100%;
+      font-size: 0.95rem;
+    }
+    select, input, textarea {
+      background: #0b1626;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: #60a5fa; }
+    button.ok { background: var(--ok); }
+    .top3-list {
+      display: grid;
+      gap: 8px;
+    }
+    .top3-item {
+      background: var(--card-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent-2);
+    }
+    .svg-box {
+      background: #081220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .svg-wrap {
+      transform-origin: center center;
+      transition: transform 0.18s ease;
+    }
+    .kb-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
