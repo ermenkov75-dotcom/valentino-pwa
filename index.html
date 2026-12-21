@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f294a" />
   <title>VALENTINO — Diagnostica Industriale PWA</title>
+  <link rel="manifest" href="/valentino-pwa/manifest.json">
   <style>
     :root {
       --bg: #0b1626;
@@ -540,6 +541,14 @@
     setLang("it");
     analyzeComponent();
     renderKb();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/valentino-pwa/sw.js");
+      });
+    }
   </script>
 </body>
 </html>
+
+      
